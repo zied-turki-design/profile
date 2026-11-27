@@ -28,7 +28,7 @@ public/
 
 Gallery image paths in `src/content.js` start with `images/`. For a video file, set its `src` to `videos/your-file.mp4`; for YouTube or Vimeo, set `embed` to the provider's embed URL.
 
-For each image, use an ID such as `I1` and tell me its aspect ratio (for example, `I1 — 16:9`). Keep the original for the click-to-view image; the gallery uses a smaller `-thumb` copy. Set that image's `ratio` in `src/content.js` so its full shape is preserved, and the numbered IDs determine its gallery order.
+Name each image with an ID and its ratio, replacing the colon with `%` (for example, `I1 — 4%5.jpg` means image 1 is 4:5). The gallery follows the numeric ID order and preserves each ratio. Keep the original for the click-to-view image; larger images get a smaller `-thumb` copy for the gallery, while already small images use the original in both places.
 
 ## GitHub Pages
 

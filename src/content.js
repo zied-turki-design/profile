@@ -4,7 +4,7 @@ export const SITE = {
   name: 'Zied Turki',
   role: "Interior design, Master's candidate",
   place: 'Tunisia',
-  email: 'your@email.com',
+  email: 'ziedturki05@gmail.com',
 }
 
 export const ABOUT = {
@@ -37,13 +37,13 @@ export const UNIVERSITY = {
   text: 'Two or three sentences: the brief, the site, and the main idea behind your design.',
   facts: [['Year', '2026'], ['Course', "Master's, Interior Design"], ['Software', '3ds Max, Corona']],
   plans: [
-    { src: 'images/university/plan-01.jpg', title: 'Floor plan, level 0' },
+    { src: 'images/university/floorplan lvl0.png', thumbnail: 'images/university/floorplan lvl0-thumb.png', width: 6035, height: 4311, ratio: '6035 / 4311', title: 'Floor plan, level 0' },
     { src: 'images/university/plan-02.jpg', title: 'Floor plan, level 1' },
   ],
   renders: [
-    { src: 'images/university/render-01.jpg', title: 'Render 1', meta: 'Space name' },
-    { src: 'images/university/render-02.jpg', title: 'Render 2', meta: 'Space name' },
-    { src: 'images/university/render-03.jpg', title: 'Render 3', meta: 'Space name' },
+    { src: 'images/university/R 1.jpg', thumbnail: 'images/university/R 1-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 1', meta: 'Space name' },
+    { src: 'images/university/R 2.png', thumbnail: 'images/university/R 2-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 2', meta: 'Space name' },
+    { src: 'images/university/R 3.png', thumbnail: 'images/university/R 3-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 3', meta: 'Space name' },
   ],
 }
 

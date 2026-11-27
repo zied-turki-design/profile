@@ -1,0 +1,91 @@
+import { useEffect, useMemo, useState } from 'react'
+import { ABOUT, PRACTICE, SITE, UNIVERSITY, VIDEOS } from './content.js'
+
+function Placeholder({ children = 'Image' }) {
+  return <div className="ph">{children}</div>
+}
+
+function ImageOrPlaceholder({ item, eager = false }) {
+  const [failed, setFailed] = useState(false)
+  if (!item?.src || failed) return <Placeholder>{item?.title || 'Image'}</Placeholder>
+  return <img src={`${import.meta.env.BASE_URL}${item.src}`} alt={item.title || ''} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
+}
+
+function Gallery({ items, onOpen, plans = false }) {
+  return <div className={`grid ${plans ? 'g2 plans' : ''}`}>
+    {items.map((item, index) => <figure key={`${item.src}-${index}`}>
+      <button className="m" type="button" aria-label={`Open ${item.title}`} onClick={() => onOpen(items, index)}>
+        <ImageOrPlaceholder item={item} />
+      </button>
+      <figcaption><b>{item.title}</b>{item.meta}</figcaption>
+    </figure>)}
+  </div>
+}
+
+function App() {
+  const [page, setPage] = useState(() => location.hash.slice(1) || 'practice')
+  const [lightbox, setLightbox] = useState(null)
+  const [infoOpen, setInfoOpen] = useState(false)
+  const pageItems = useMemo(() => page === 'university' ? [...UNIVERSITY.plans, ...UNIVERSITY.renders] : PRACTICE.items, [page])
+
+  useEffect(() => {
+    const sync = () => { setPage(location.hash.slice(1) || 'practice'); window.scrollTo(0, 0) }
+    addEventListener('hashchange', sync)
+    return () => removeEventListener('hashchange', sync)
+  }, [])
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === 'Escape') { setLightbox(null); setInfoOpen(false) }
+      if (lightbox && event.key === 'ArrowLeft') move(-1)
+      if (lightbox && event.key === 'ArrowRight') move(1)
+    }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [lightbox])
+  useEffect(() => {
+    document.body.style.overflow = lightbox || infoOpen ? 'hidden' : ''
+    return () => { document.body.style.overflow = '' }
+  }, [lightbox, infoOpen])
+
+  const openGallery = (items, index) => setLightbox({ items, index })
+  const move = (delta) => setLightbox((current) => current && ({ ...current, index: (current.index + delta + current.items.length) % current.items.length }))
+  const activeKey = ['practice', 'university', 'videos'].includes(page) ? page : 'practice'
+
+  return <>
+    <header>
+      <a className="logo" href="#practice">{SITE.name}</a>
+      <nav aria-label="Main navigation">
+        {[['practice', 'Practice'], ['university', 'University'], ['videos', 'Videos']].map(([key, label]) => <a className={activeKey === key ? 'on' : ''} href={`#${key}`} key={key}>{label}</a>)}
+        <button type="button" onClick={() => setInfoOpen(true)}>Info</button>
+      </nav>
+    </header>
+    <main>
+      {activeKey === 'practice' && <section className="v"><p className="intro">{PRACTICE.intro}</p><Gallery items={PRACTICE.items} onOpen={openGallery} /></section>}
+      {activeKey === 'university' && <section className="v">
+        <div className="intro"><h2>{UNIVERSITY.title}</h2><p>{UNIVERSITY.text}</p><div className="facts">{UNIVERSITY.facts.map(([label, value]) => <span key={label}>{label} <b>{value}</b></span>)}</div></div>
+        <p className="lbl first">Floor plans</p><Gallery items={UNIVERSITY.plans} onOpen={openGallery} plans />
+        <p className="lbl">Renders</p><Gallery items={UNIVERSITY.renders} onOpen={openGallery} />
+      </section>}
+      {activeKey === 'videos' && <section className="v">{VIDEOS.map((video) => <article className="vid" key={video.title}>
+        <div>{video.embed ? <iframe src={video.embed} title={video.title} loading="lazy" allowFullScreen /> : video.src ? <video src={`${import.meta.env.BASE_URL}${video.src}`} poster={video.poster ? `${import.meta.env.BASE_URL}${video.poster}` : undefined} controls preload="metadata" playsInline /> : <div className="m"><Placeholder>Video</Placeholder></div>}</div>
+        <div className="info"><h3>{video.title}</h3><p>{video.text}</p><p className="lbl">Tools</p><p>{video.tools.join(', ')}</p><p className="lbl">How it was made</p><ol>{video.steps.map((step) => <li key={step}>{step}</li>)}</ol></div>
+      </article>)}</section>}
+    </main>
+    <footer>{SITE.name}, {SITE.role}<br />{SITE.place}<br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></footer>
+
+    <aside id="info" className={infoOpen ? 'open' : ''} aria-hidden={!infoOpen} role="dialog" aria-modal="true" aria-label="About">
+      <div className="top"><span className="logo">{SITE.name}</span><button type="button" onClick={() => setInfoOpen(false)}>Close</button></div>
+      <div className="about"><div className="photo"><ImageOrPlaceholder item={{ src: ABOUT.photo, title: `Photo of ${SITE.name}` }} /></div>
+        <div><h2>{ABOUT.title}</h2>{ABOUT.text.map((text) => <p key={text}>{text}</p>)}<p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
+      </div>
+    </aside>
+
+    {lightbox && <div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+      <div className="bar"><span><button type="button" onClick={() => move(-1)}>Previous</button><button type="button" onClick={() => move(1)}>Next</button></span><button type="button" onClick={() => setLightbox(null)}>Close</button></div>
+      <div id="st"><ImageOrPlaceholder item={lightbox.items[lightbox.index]} eager /></div>
+      <p id="cap">{lightbox.items[lightbox.index].title}{lightbox.items[lightbox.index].meta ? `, ${lightbox.items[lightbox.index].meta}` : ''}</p>
+    </div>}
+  </>
+}
+
+export default App

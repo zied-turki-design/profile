@@ -10,17 +10,39 @@ function ImageOrPlaceholder({ item, eager = false, thumbnail = false }) {
   if (!item?.src || failed) return <Placeholder>{item?.title || 'Image'}</Placeholder>
   const source = thumbnail && item.thumbnail ? item.thumbnail : item.src
   const encodedSource = source.split('/').map(encodeURIComponent).join('/')
-  return <img src={`${import.meta.env.BASE_URL}${encodedSource}`} alt={item.title || ''} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />
+  return <img src={`${import.meta.env.BASE_URL}${encodedSource}`} alt={item.title || ''} width={item.width} height={item.height} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />
 }
 
-function Gallery({ items, onOpen, plans = false, showCaptions = true }) {
+function Gallery({ items, onOpen, plans = false, showCaptions = true, masonry = false }) {
+  const getColumnCount = () => window.innerWidth <= 560 ? 1 : window.innerWidth <= 900 ? 2 : 3
+  const [columnCount, setColumnCount] = useState(getColumnCount)
+
+  useEffect(() => {
+    if (!masonry) return
+    const updateColumnCount = () => setColumnCount(getColumnCount())
+    addEventListener('resize', updateColumnCount)
+    return () => removeEventListener('resize', updateColumnCount)
+  }, [masonry])
+
+  const renderFigure = (item, index) => <figure key={`${item.src}-${index}`}>
+    <button className="m" type="button" style={masonry ? { '--image-ratio': item.ratio || '3 / 2' } : { aspectRatio: item.ratio || (plans ? '4 / 3' : '3 / 2') }} aria-label={`Open ${item.title}`} onClick={() => onOpen(items, index)}>
+      <ImageOrPlaceholder item={item} thumbnail />
+    </button>
+    {showCaptions && <figcaption><b>{item.title}</b>{item.meta}</figcaption>}
+  </figure>
+
+  if (masonry) {
+    const columns = Array.from({ length: columnCount }, () => [])
+    items.forEach((item, index) => columns[index % columnCount].push({ item, index }))
+    return <div className="masonry" style={{ gridTemplateColumns: `repeat(${columnCount}, minmax(0, 1fr))` }}>
+      {columns.map((column, columnIndex) => <div className="masonry-column" key={columnIndex}>
+        {column.map(({ item, index }) => renderFigure(item, index))}
+      </div>)}
+    </div>
+  }
+
   return <div className={`grid ${plans ? 'g2 plans' : ''}`}>
-    {items.map((item, index) => <figure key={`${item.src}-${index}`}>
-      <button className="m" type="button" style={{ aspectRatio: item.ratio || (plans ? '4 / 3' : '3 / 2') }} aria-label={`Open ${item.title}`} onClick={() => onOpen(items, index)}>
-        <ImageOrPlaceholder item={item} thumbnail />
-      </button>
-      {showCaptions && <figcaption><b>{item.title}</b>{item.meta}</figcaption>}
-    </figure>)}
+    {items.map(renderFigure)}
   </div>
 }
 
@@ -62,7 +84,7 @@ function App() {
       </nav>
     </header>
     <main>
-      {activeKey === 'practice' && <section className="v"><p className="intro">{PRACTICE.intro}</p><Gallery items={PRACTICE.items} onOpen={openGallery} showCaptions={false} /></section>}
+      {activeKey === 'practice' && <section className="v"><p className="intro">{PRACTICE.intro}</p><Gallery items={PRACTICE.items} onOpen={openGallery} showCaptions={false} masonry /></section>}
       {activeKey === 'university' && <section className="v">
         <div className="intro"><h2>{UNIVERSITY.title}</h2><p>{UNIVERSITY.text}</p><div className="facts">{UNIVERSITY.facts.map(([label, value]) => <span key={label}>{label} <b>{value}</b></span>)}</div></div>
         <p className="lbl first">Floor plans</p><Gallery items={UNIVERSITY.plans} onOpen={openGallery} plans />

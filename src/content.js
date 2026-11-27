@@ -20,12 +20,8 @@ export const ABOUT = {
 export const PRACTICE = {
   intro: 'Visualization work from my freelance studio, QuadLine Design: interior and architectural 3D renders for real briefs.',
   items: [
-    { src: 'images/practice/01.jpg', title: 'Project name', meta: 'Residential interior' },
-    { src: 'images/practice/02.jpg', title: 'Project name', meta: 'Residential interior' },
-    { src: 'images/practice/03.jpg', title: 'Project name', meta: 'Commercial interior' },
-    { src: 'images/practice/04.jpg', title: 'Project name', meta: 'Exterior' },
-    { src: 'images/practice/05.jpg', title: 'Project name', meta: 'Residential interior' },
-    { src: 'images/practice/06.jpg', title: 'Project name', meta: 'Commercial interior' },
+    { src: 'images/practice/1.jpg', title: 'Project 01', meta: 'Interior visualization' },
+    { src: 'images/practice/2.jpg', title: 'Project 02', meta: 'Interior visualization' },
   ],
 }
 

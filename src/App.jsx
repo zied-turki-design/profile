@@ -10,13 +10,13 @@ function ImageOrPlaceholder({ item, eager = false, thumbnail = false }) {
   if (!item?.src || failed) return <Placeholder>{item?.title || 'Image'}</Placeholder>
   const source = thumbnail && item.thumbnail ? item.thumbnail : item.src
   const encodedSource = source.split('/').map(encodeURIComponent).join('/')
-  return <img src={`${import.meta.env.BASE_URL}${encodedSource}`} alt={item.title || ''} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />
+  return <img src={`${import.meta.env.BASE_URL}${encodedSource}`} alt={item.title || ''} width={item.width} height={item.height} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />
 }
 
 function Gallery({ items, onOpen, plans = false, showCaptions = true }) {
   return <div className={`grid ${plans ? 'g2 plans' : ''}`}>
     {items.map((item, index) => <figure key={`${item.src}-${index}`}>
-      <button className="m" type="button" style={{ aspectRatio: item.ratio || (plans ? '4 / 3' : '3 / 2') }} aria-label={`Open ${item.title}`} onClick={() => onOpen(items, index)}>
+      <button className="m" type="button" style={{ '--image-ratio': item.ratio || (plans ? '4 / 3' : '3 / 2') }} aria-label={`Open ${item.title}`} onClick={() => onOpen(items, index)}>
         <ImageOrPlaceholder item={item} thumbnail />
       </button>
       {showCaptions && <figcaption><b>{item.title}</b>{item.meta}</figcaption>}

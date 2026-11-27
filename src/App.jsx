@@ -5,17 +5,18 @@ function Placeholder({ children = 'Image' }) {
   return <div className="ph">{children}</div>
 }
 
-function ImageOrPlaceholder({ item, eager = false }) {
+function ImageOrPlaceholder({ item, eager = false, thumbnail = false }) {
   const [failed, setFailed] = useState(false)
   if (!item?.src || failed) return <Placeholder>{item?.title || 'Image'}</Placeholder>
-  return <img src={`${import.meta.env.BASE_URL}${item.src}`} alt={item.title || ''} loading={eager ? 'eager' : 'lazy'} onError={() => setFailed(true)} />
+  const source = thumbnail && item.thumbnail ? item.thumbnail : item.src
+  return <img src={`${import.meta.env.BASE_URL}${source}`} alt={item.title || ''} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />
 }
 
 function Gallery({ items, onOpen, plans = false }) {
   return <div className={`grid ${plans ? 'g2 plans' : ''}`}>
     {items.map((item, index) => <figure key={`${item.src}-${index}`}>
-      <button className="m" type="button" aria-label={`Open ${item.title}`} onClick={() => onOpen(items, index)}>
-        <ImageOrPlaceholder item={item} />
+      <button className="m" type="button" style={{ aspectRatio: item.ratio || (plans ? '4 / 3' : '3 / 2') }} aria-label={`Open ${item.title}`} onClick={() => onOpen(items, index)}>
+        <ImageOrPlaceholder item={item} thumbnail />
       </button>
       <figcaption><b>{item.title}</b>{item.meta}</figcaption>
     </figure>)}

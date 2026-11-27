@@ -20,15 +20,15 @@ export const ABOUT = {
 export const PRACTICE = {
   intro: 'Visualization work from my freelance studio, QuadLine Design: interior and architectural 3D renders for real briefs.',
   items: [
-    { src: 'images/practice/I1 — 4%5.jpg', thumbnail: 'images/practice/I1-thumb.jpg', ratio: '4 / 5', width: 3800, height: 4750, title: 'Project 01', meta: 'Interior visualization' },
-    { src: 'images/practice/I2 — 3%2.jpg', thumbnail: 'images/practice/I2-thumb.jpg', ratio: '3 / 2', width: 6000, height: 4000, title: 'Project 02', meta: 'Interior visualization' },
-    { src: 'images/practice/I3 — 9%16.png', ratio: '9 / 16', width: 752, height: 1344, title: 'Project 03', meta: 'Interior visualization' },
-    { src: 'images/practice/I4 — 4%5.jpg', thumbnail: 'images/practice/I4-thumb.jpg', ratio: '4 / 5', width: 4000, height: 5000, title: 'Project 04', meta: 'Interior visualization' },
-    { src: 'images/practice/I5 — 2%3.jpeg', thumbnail: 'images/practice/I5-thumb.jpg', ratio: '2 / 3', width: 2048, height: 3072, title: 'Project 05', meta: 'Interior visualization' },
-    { src: 'images/practice/I6 — 4%3.jpeg', thumbnail: 'images/practice/I6-thumb.jpg', ratio: '4 / 3', width: 4000, height: 3000, title: 'Project 06', meta: 'Interior visualization' },
-    { src: 'images/practice/I7 — 4%3.png', ratio: '4 / 3', width: 1376, height: 1032, title: 'Project 07', meta: 'Interior visualization' },
-    { src: 'images/practice/i8 1%1.jpg', thumbnail: 'images/practice/I8-thumb.jpg', ratio: '1 / 1', width: 4000, height: 4000, title: 'Project 08', meta: 'Interior visualization' },
-    { src: 'images/practice/I9 — 16%9.jpg', thumbnail: 'images/practice/I9-thumb.jpg', ratio: '16 / 9', width: 5120, height: 2880, title: 'Project 09', meta: 'Interior visualization' },
+    { src: 'images/practice/I1 — 4%5.jpg', thumbnail: 'images/practice/I1-thumb.jpg', ratio: '4 / 5', title: 'Project 01', meta: 'Interior visualization' },
+    { src: 'images/practice/I2 — 3%2.jpg', thumbnail: 'images/practice/I2-thumb.jpg', ratio: '3 / 2', title: 'Project 02', meta: 'Interior visualization' },
+    { src: 'images/practice/I3 — 9%16.png', ratio: '9 / 16', title: 'Project 03', meta: 'Interior visualization' },
+    { src: 'images/practice/I4 — 4%5.jpg', thumbnail: 'images/practice/I4-thumb.jpg', ratio: '4 / 5', title: 'Project 04', meta: 'Interior visualization' },
+    { src: 'images/practice/I5 — 2%3.jpeg', thumbnail: 'images/practice/I5-thumb.jpg', ratio: '2 / 3', title: 'Project 05', meta: 'Interior visualization' },
+    { src: 'images/practice/I6 — 4%3.jpeg', thumbnail: 'images/practice/I6-thumb.jpg', ratio: '4 / 3', title: 'Project 06', meta: 'Interior visualization' },
+    { src: 'images/practice/I7 — 4%3.png', ratio: '4 / 3', title: 'Project 07', meta: 'Interior visualization' },
+    { src: 'images/practice/i8 1%1.jpg', thumbnail: 'images/practice/I8-thumb.jpg', ratio: '1 / 1', title: 'Project 08', meta: 'Interior visualization' },
+    { src: 'images/practice/I9 — 16%9.jpg', thumbnail: 'images/practice/I9-thumb.jpg', ratio: '16 / 9', title: 'Project 09', meta: 'Interior visualization' },
   ],
 }
 

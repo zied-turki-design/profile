@@ -77,22 +77,32 @@ function App() {
     <header>
       <a className="logo" href="#practice">{SITE.name}</a>
       <nav aria-label="Main navigation">
-        {[['practice', 'Practice'], ['university', 'University'], ['videos', 'Videos']].map(([key, label]) => <a className={activeKey === key ? 'on' : ''} href={`#${key}`} key={key}>{label}</a>)}
+        {[['practice', 'Practice'], ['university', 'Projects'], ['videos', 'Videos']].map(([key, label]) => <a className={activeKey === key ? 'on' : ''} href={`#${key}`} key={key}>{label}</a>)}
         <button type="button" onClick={() => setInfoOpen(true)}>Info</button>
       </nav>
     </header>
     <main>
       {activeKey === 'practice' && <section className="v"><p className="intro">{PRACTICE.intro}</p><Gallery items={PRACTICE.items} onOpen={openGallery} showCaptions={false} masonry /><div className="practice-final-gallery"><Gallery items={PRACTICE.finalItems} onOpen={openGallery} showCaptions={false} /></div></section>}
       {activeKey === 'university' && <section className="v university-page">
+        <h1 className="university-heading">Academic project</h1>
         {UNIVERSITY_PROJECTS.map((project) => <article className="university-project" key={project.title}>
           <div className="intro"><h2>{project.title}</h2>{project.text && <p>{project.text}</p>}<div className="facts">{project.facts.map(([label, value]) => <span key={label}>{label} <b>{value}</b></span>)}</div></div>
           <p className="lbl first">Floor plans</p><Gallery items={project.plans} onOpen={openGallery} plans />
           <p className="lbl">Renders</p><Gallery items={project.renders} onOpen={openGallery} showCaptions={project.showRenderCaptions !== false} />
         </article>)}
       </section>}
-      {activeKey === 'videos' && <section className="v">{VIDEOS.map((video) => <article className="vid" key={video.title}>
-        <div>{video.embed ? <iframe src={video.embed} title={video.title} loading="lazy" allowFullScreen /> : video.src ? <video src={`${import.meta.env.BASE_URL}${video.src}`} poster={video.poster ? `${import.meta.env.BASE_URL}${video.poster}` : undefined} controls preload="metadata" playsInline /> : <div className="m"><Placeholder>Video</Placeholder></div>}</div>
-        <div className="info"><h3>{video.title}</h3><p>{video.text}</p><p className="lbl">Tools</p><p>{video.tools.join(', ')}</p><p className="lbl">How it was made</p><ol>{video.steps.map((step) => <li key={step}>{step}</li>)}</ol></div>
+      {activeKey === 'videos' && <section className="v">{VIDEOS.map((video) => <article className={`vid${video.orientation === 'portrait' ? ' vid-portrait' : ''}${video.secondary ? ' vid-secondary' : ''}`} key={video.title}>
+        <div className="video-frame">{video.embed ? <iframe src={video.embed} title={video.title} loading="lazy" allowFullScreen /> : video.src ? <video src={`${import.meta.env.BASE_URL}${video.src}`} poster={video.poster ? `${import.meta.env.BASE_URL}${video.poster}` : undefined} width={video.width} height={video.height} controls preload="metadata" autoPlay={video.autoplay} muted={video.muted} loop={video.loop} playsInline /> : <div className="m"><Placeholder>Video</Placeholder></div>}</div>
+        {(video.title || video.text || video.photo || video.tools.length || video.steps.length) && <div className="info">
+          <div className="video-copy">
+            {video.title && <h3>{video.title}</h3>}
+            {video.text && <p className="video-subtitle">{video.text}</p>}
+            {video.format && <section className="video-copy-section"><p className="video-section-label">Format</p><p className="video-section-value">{video.format}</p></section>}
+            {video.tools.length > 0 && <section className="video-copy-section"><p className="video-section-label">Tools</p><p className="video-section-value">{video.tools.join(' · ')}</p></section>}
+            {video.steps.length > 0 && <section className="video-copy-section"><p className="video-section-label">Process</p><ol className="video-process">{video.steps.map((step, index) => <li key={step}><span className="process-number">{String(index + 1).padStart(2, '0')}</span><span>{step}</span></li>)}</ol></section>}
+          </div>
+          {video.photo && <button className="m video-photo" type="button" style={{ aspectRatio: video.photo.ratio || '3 / 2' }} aria-label={`Open ${video.photo.title}`} onClick={() => openGallery([video.photo], 0)}><ImageOrPlaceholder item={video.photo} thumbnail /></button>}
+        </div>}
       </article>)}</section>}
     </main>
     <footer>{SITE.name}, {SITE.role}<br />{SITE.place}<br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></footer>

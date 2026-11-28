@@ -25,6 +25,7 @@ nav button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px
 .about a{border-bottom:1px solid currentColor}
 main{padding:0 6vw}
 .v{padding-top:clamp(56px,9vw,112px);animation:in .5s ease}
+.university-heading{font:400 clamp(26px,3vw,36px)/1.2 "Newsreader",Georgia,serif;margin-bottom:clamp(48px,7vw,88px)}
 .university-project+.university-project{margin-top:clamp(72px,10vw,136px);padding-top:clamp(48px,8vw,104px);border-top:1px solid var(--a)}
 @keyframes in{from{opacity:0}}
 .intro{max-width:50ch;color:var(--mute);margin-bottom:clamp(40px,6vw,72px)}
@@ -51,13 +52,34 @@ figcaption{margin-top:14px;font-size:14px;color:var(--mute)}
 figcaption b{display:block;font-weight:400;color:var(--ink)}
 .ph{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:14px;color:var(--mute);background:linear-gradient(135deg,var(--a),var(--b))}
 .vid{display:grid;grid-template-columns:1.6fr 1fr;gap:clamp(24px,4vw,64px);align-items:start;margin-bottom:clamp(64px,9vw,120px)}
+.vid-portrait{grid-template-columns:minmax(280px,576px) minmax(0,1fr);grid-template-areas:"video info";column-gap:clamp(20px,2vw,32px);align-items:stretch}
+.vid-portrait .video-frame{grid-area:video;width:100%;max-width:576px}
+.vid-portrait .info{grid-area:info;display:flex;flex-direction:column;align-items:center;text-align:left}
+.vid-portrait .info>:not(.video-photo){width:min(100%,50ch);text-align:left}
+.vid-secondary{grid-template-columns:minmax(0,1fr);justify-items:center}
+.vid-secondary .video-frame,.vid-secondary .info{width:min(100%,900px)}
+.vid-secondary .info{margin-top:16px}
 .vid .m{aspect-ratio:16/9;cursor:default}
-.vid iframe,.vid video{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.video-photo{width:min(100%,50ch);margin-top:22px;flex:0 0 auto}
+.vid-portrait .video-photo{margin-top:auto;align-self:center}
+.vid .video-photo{cursor:zoom-in}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.vid video{display:block;width:100%;height:auto;object-fit:contain;background:#000}
+.vid-portrait video{aspect-ratio:9/16}
 .info{font-size:15px;color:var(--mute)}
 .info h3{font:400 24px/1.25 "Newsreader",Georgia,serif;color:var(--ink);margin-bottom:10px}
 .info .lbl{margin:26px 0 8px}
 .info ol{padding-left:1.2em}
 .info li{margin-bottom:6px}
+.video-copy{font-size:16px;line-height:1.6;color:#625d56}
+.video-copy h3{font:400 clamp(30px,3vw,38px)/1.15 "Newsreader",Georgia,serif;color:var(--ink);margin:0 0 8px}
+.video-copy .video-subtitle{font:400 17px/1.55 "Newsreader",Georgia,serif;color:var(--mute)}
+.video-copy-section{margin-top:28px;padding-top:16px;border-top:1px solid var(--a)}
+.video-section-label{font:400 11px/1.4 "Archivo",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.video-section-value{font-size:16px;line-height:1.6;color:#625d56;white-space:nowrap}
+.video-process{list-style:none;padding:0;margin:0}
+.video-process li{display:grid;grid-template-columns:2.5em minmax(0,1fr);gap:10px;margin:0 0 8px;font-size:16px;line-height:1.6;color:#625d56}
+.video-process .process-number{color:#a29a8d;font-variant-numeric:tabular-nums}
 footer{margin:clamp(88px,12vw,160px) 6vw 48px;font-size:14px;color:var(--mute)}
 footer a{border-bottom:1px solid var(--mute)}
 #lb{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;flex-direction:column}
@@ -68,6 +90,6 @@ footer a{border-bottom:1px solid var(--mute)}
 #st img{max-width:100%;max-height:100%;object-fit:contain}
 #st .ph{width:min(90vw,1100px);aspect-ratio:3/2}
 #cap{text-align:center;color:var(--mute);font-size:14px;padding:16px 6vw 28px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.vid,.about{grid-template-columns:1fr}.about .photo{max-width:420px}}
-@media(max-width:560px){.grid,.g2{grid-template-columns:1fr}header,#info .top{padding-top:32px}nav{gap:18px;font-size:14px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.vid,.about{grid-template-columns:1fr}.vid-portrait{grid-template-areas:"video" "info"}.vid-portrait .video-frame{width:min(100%,576px);justify-self:center}.about .photo{max-width:420px}}
+@media(max-width:560px){.grid,.g2{grid-template-columns:1fr}.video-section-value{font-size:13px}header,#info .top{padding-top:32px}nav{gap:18px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.v{animation:none}#info,#info.open{transition:none}}

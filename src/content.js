@@ -18,7 +18,7 @@ export const ABOUT = {
 }
 
 export const PRACTICE = {
-  intro: 'Personal and practice projects, made to understand 3D more deeply and to take each scene further than it needs to go',
+  intro: 'Personal projects where I test ideas and refine every detail, from model to final frame.',
   items: [
     { src: 'images/practice/I1 — 4%5.jpg', thumbnail: 'images/practice/I1-thumb.jpg', ratio: '4 / 5', width: 3800, height: 4750, title: 'Project 01', meta: 'Interior visualization' },
     { src: 'images/practice/I2 — 3%2.jpg', thumbnail: 'images/practice/I2-thumb.jpg', ratio: '3 / 2', width: 6000, height: 4000, title: 'Project 02', meta: 'Interior visualization' },
@@ -74,12 +74,26 @@ export const UNIVERSITY_PROJECTS = [
 
 export const VIDEOS = [
   {
-    title: 'Video title',
-    text: 'What the video shows and what it was made for.',
+    title: 'Grain & Light',
+    text: 'A cinematic film of a timber-lined interior',
+    format: 'Vertical 9:16',
     embed: '',
-    src: '',
+    src: 'videos/24.mov',
     poster: '',
-    tools: ['3ds Max', 'Corona Renderer', 'Editing software'],
-    steps: ['Modelled the space from the plans.', 'Set up materials and lighting.', 'Rendered the frames.', 'Edited the sequence and added sound.'],
+    orientation: 'portrait',
+    width: 1080,
+    height: 1920,
+    autoplay: true,
+    muted: false,
+    loop: true,
+    photo: { src: 'images/videos/cinematic-interior.jpg', thumbnail: 'images/videos/cinematic-interior-thumb.jpg', width: 6000, height: 4000, ratio: '3 / 2', title: 'Cinematic interior still' },
+    tools: ['3ds Max', 'Corona Renderer', 'Kling', 'DaVinci Resolve'],
+    steps: [
+      'Modelled the space from the plans in 3ds Max.',
+      'Set up materials and lighting.',
+      'Rendered the hero frame in Corona.',
+      'Generated additional frames from the render and animated them in Kling.',
+      'Edited the film in DaVinci Resolve and added music.',
+    ],
   },
 ]

@@ -33,17 +33,17 @@ export const PRACTICE = {
 }
 
 export const UNIVERSITY = {
-  title: 'Project title',
-  text: 'Two or three sentences: the brief, the site, and the main idea behind your design.',
-  facts: [['Year', '2026'], ['Course', "Master's, Interior Design"], ['Software', '3ds Max, Corona']],
+  title: 'Concept Store: Design and Execution',
+  text: 'The brief: choose an inspiration and design a concept store that sells products drawn from it.',
+  facts: [['Year', '2025'], ['Course', "Master's, Interior Design"], ['Software', 'Autocad, 3ds Max, Corona, Photoshop']],
   plans: [
     { src: 'images/university/floorplan lvl0.png', thumbnail: 'images/university/floorplan lvl0-thumb.png', width: 6035, height: 4311, ratio: '6035 / 4311', title: 'Floor plan, level 0' },
-    { src: 'images/university/plan-02.jpg', title: 'Floor plan, level 1' },
+    { src: 'images/university/design.jpg', width: 1682, height: 1188, ratio: '1682 / 1188', title: 'Concept sketches' },
   ],
   renders: [
-    { src: 'images/university/R 1.jpg', thumbnail: 'images/university/R 1-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 1', meta: 'Space name' },
-    { src: 'images/university/R 2.png', thumbnail: 'images/university/R 2-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 2', meta: 'Space name' },
-    { src: 'images/university/R 3.png', thumbnail: 'images/university/R 3-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 3', meta: 'Space name' },
+    { src: 'images/university/R 1.jpg', thumbnail: 'images/university/R 1-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 1', meta: 'Orange mural wall' },
+    { src: 'images/university/R 2.png', thumbnail: 'images/university/R 2-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 2', meta: 'Juice bar' },
+    { src: 'images/university/R 3.png', thumbnail: 'images/university/R 3-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 3', meta: 'Cosmetic products exhibition space' },
   ],
 }
 

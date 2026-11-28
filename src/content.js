@@ -84,7 +84,7 @@ export const VIDEOS = [
     width: 1080,
     height: 1920,
     autoplay: true,
-    muted: false,
+    muted: true,
     loop: true,
     photo: { src: 'images/videos/cinematic-interior.jpg', thumbnail: 'images/videos/cinematic-interior-thumb.jpg', width: 6000, height: 4000, ratio: '3 / 2', title: 'Cinematic interior still' },
     tools: ['3ds Max', 'Corona Renderer', 'Kling', 'DaVinci Resolve'],

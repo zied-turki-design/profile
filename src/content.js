@@ -30,22 +30,47 @@ export const PRACTICE = {
     { src: 'images/practice/i8 1%1.jpg', thumbnail: 'images/practice/I8-thumb.jpg', ratio: '1 / 1', width: 4000, height: 4000, title: 'Project 08', meta: 'Interior visualization' },
     { src: 'images/practice/I9 — 16%9.jpg', thumbnail: 'images/practice/I9-thumb.jpg', ratio: '16 / 9', width: 5120, height: 2880, title: 'Project 09', meta: 'Interior visualization' },
   ],
+  finalItems: [
+    { src: 'images/university/R 1.jpg', thumbnail: 'images/university/R 1-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'R1' },
+    { src: 'images/university/R 2.png', thumbnail: 'images/university/R 2-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'R2' },
+    { src: 'images/university/R 3.png', thumbnail: 'images/university/R 3-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'R3' },
+  ],
 }
 
-export const UNIVERSITY = {
-  title: 'Concept Store: Design and Execution',
-  text: 'The brief: choose an inspiration and design a concept store that sells products drawn from it.',
-  facts: [['Year', '2025'], ['Course', "Master's, Interior Design"], ['Software', 'Autocad, 3ds Max, Corona, Photoshop']],
-  plans: [
-    { src: 'images/university/floorplan lvl0.png', thumbnail: 'images/university/floorplan lvl0-thumb.png', width: 6035, height: 4311, ratio: '6035 / 4311', title: 'Floor plan, level 0' },
-    { src: 'images/university/design.jpg', width: 1682, height: 1188, ratio: '1682 / 1188', title: 'Concept sketches' },
-  ],
-  renders: [
-    { src: 'images/university/R 1.jpg', thumbnail: 'images/university/R 1-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 1', meta: 'Orange mural wall' },
-    { src: 'images/university/R 2.png', thumbnail: 'images/university/R 2-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 2', meta: 'Juice bar' },
-    { src: 'images/university/R 3.png', thumbnail: 'images/university/R 3-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 3', meta: 'Cosmetic products exhibition space' },
-  ],
-}
+export const UNIVERSITY_PROJECTS = [
+  {
+    title: 'Concept Store: Design and Execution',
+    text: 'The brief: choose an inspiration and design a concept store that sells products drawn from it.',
+    facts: [['Year', '2025'], ['Course', "Master's, Interior Design"], ['Software', 'Autocad, 3ds Max, Corona, Photoshop']],
+    plans: [
+      { src: 'images/university/floorplan lvl0.png', thumbnail: 'images/university/floorplan lvl0-thumb.png', width: 6035, height: 4311, ratio: '6035 / 4311', title: 'Floor plan, level 0' },
+      { src: 'images/university/design.jpg', width: 1682, height: 1188, ratio: '1682 / 1188', title: 'Concept sketches' },
+    ],
+    renders: [
+      { src: 'images/university/R 1.jpg', thumbnail: 'images/university/R 1-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 1', meta: 'Orange mural wall' },
+      { src: 'images/university/R 2.png', thumbnail: 'images/university/R 2-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 2', meta: 'Juice bar' },
+      { src: 'images/university/R 3.png', thumbnail: 'images/university/R 3-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'Render 3', meta: 'Cosmetic products exhibition space' },
+    ],
+  },
+  {
+    title: 'SOMEF Stand: Technical Construction File',
+    text: 'Deliverable: Technical file for the construction of a trade show stand',
+    facts: [['Date', '25 May 2026'], ['Course', "Master's, Interior Design"], ['Software', 'Autocad, 3ds Max, Corona, Photoshop']],
+    plans: [
+      { src: 'images/university/floorplan p2.png', thumbnail: 'images/university/floorplan p2-thumb.jpg', width: 2031, height: 1326, ratio: '2031 / 1326', title: 'Floor plan' },
+      { src: 'images/university/designp2.png', thumbnail: 'images/university/designp2-thumb.jpg', width: 2105, height: 1351, ratio: '2105 / 1351', title: 'Design' },
+    ],
+    showRenderCaptions: false,
+    renders: [
+      { src: 'images/university/R1 p2.png', thumbnail: 'images/university/R1 p2-thumb.jpg', width: 1388, height: 833, ratio: '1388 / 833', title: 'Render 1' },
+      { src: 'images/university/R2 p2.png', thumbnail: 'images/university/R2 p2-thumb.jpg', width: 1369, height: 814, ratio: '1369 / 814', title: 'Render 2' },
+      { src: 'images/university/R3 p2.png', thumbnail: 'images/university/R3 p2-thumb.jpg', width: 1388, height: 833, ratio: '1388 / 833', title: 'Render 3' },
+      { src: 'images/university/R4 p2.png', thumbnail: 'images/university/R4 p2-thumb.jpg', width: 1388, height: 833, ratio: '1388 / 833', title: 'Render 4' },
+      { src: 'images/university/R5 p2.png', thumbnail: 'images/university/R5 p2-thumb.jpg', width: 1388, height: 833, ratio: '1388 / 833', title: 'Render 5' },
+      { src: 'images/university/R6 p2.png', thumbnail: 'images/university/R6 p2-thumb.jpg', width: 1249, height: 750, ratio: '1249 / 750', title: 'Render 6' },
+    ],
+  },
+]
 
 export const VIDEOS = [
   {

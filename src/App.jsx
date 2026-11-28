@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import { ABOUT, PRACTICE, SITE, UNIVERSITY, VIDEOS } from './content.js'
+import { useEffect, useState } from 'react'
+import { ABOUT, PRACTICE, SITE, UNIVERSITY_PROJECTS, VIDEOS } from './content.js'
 
 function Placeholder({ children = 'Image' }) {
   return <div className="ph">{children}</div>
@@ -50,8 +50,6 @@ function App() {
   const [page, setPage] = useState(() => location.hash.slice(1) || 'practice')
   const [lightbox, setLightbox] = useState(null)
   const [infoOpen, setInfoOpen] = useState(false)
-  const pageItems = useMemo(() => page === 'university' ? [...UNIVERSITY.plans, ...UNIVERSITY.renders] : PRACTICE.items, [page])
-
   useEffect(() => {
     const sync = () => { setPage(location.hash.slice(1) || 'practice'); window.scrollTo(0, 0) }
     addEventListener('hashchange', sync)
@@ -84,11 +82,13 @@ function App() {
       </nav>
     </header>
     <main>
-      {activeKey === 'practice' && <section className="v"><p className="intro">{PRACTICE.intro}</p><Gallery items={PRACTICE.items} onOpen={openGallery} showCaptions={false} masonry /></section>}
-      {activeKey === 'university' && <section className="v">
-        <div className="intro"><h2>{UNIVERSITY.title}</h2><p>{UNIVERSITY.text}</p><div className="facts">{UNIVERSITY.facts.map(([label, value]) => <span key={label}>{label} <b>{value}</b></span>)}</div></div>
-        <p className="lbl first">Floor plans</p><Gallery items={UNIVERSITY.plans} onOpen={openGallery} plans />
-        <p className="lbl">Renders</p><Gallery items={UNIVERSITY.renders} onOpen={openGallery} />
+      {activeKey === 'practice' && <section className="v"><p className="intro">{PRACTICE.intro}</p><Gallery items={PRACTICE.items} onOpen={openGallery} showCaptions={false} masonry /><div className="practice-final-gallery"><Gallery items={PRACTICE.finalItems} onOpen={openGallery} showCaptions={false} /></div></section>}
+      {activeKey === 'university' && <section className="v university-page">
+        {UNIVERSITY_PROJECTS.map((project) => <article className="university-project" key={project.title}>
+          <div className="intro"><h2>{project.title}</h2>{project.text && <p>{project.text}</p>}<div className="facts">{project.facts.map(([label, value]) => <span key={label}>{label} <b>{value}</b></span>)}</div></div>
+          <p className="lbl first">Floor plans</p><Gallery items={project.plans} onOpen={openGallery} plans />
+          <p className="lbl">Renders</p><Gallery items={project.renders} onOpen={openGallery} showCaptions={project.showRenderCaptions !== false} />
+        </article>)}
       </section>}
       {activeKey === 'videos' && <section className="v">{VIDEOS.map((video) => <article className="vid" key={video.title}>
         <div>{video.embed ? <iframe src={video.embed} title={video.title} loading="lazy" allowFullScreen /> : video.src ? <video src={`${import.meta.env.BASE_URL}${video.src}`} poster={video.poster ? `${import.meta.env.BASE_URL}${video.poster}` : undefined} controls preload="metadata" playsInline /> : <div className="m"><Placeholder>Video</Placeholder></div>}</div>

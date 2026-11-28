@@ -25,6 +25,7 @@ nav button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px
 .about a{border-bottom:1px solid currentColor}
 main{padding:0 6vw}
 .v{padding-top:clamp(56px,9vw,112px);animation:in .5s ease}
+.university-project+.university-project{margin-top:clamp(72px,10vw,136px);padding-top:clamp(48px,8vw,104px);border-top:1px solid var(--a)}
 @keyframes in{from{opacity:0}}
 .intro{max-width:50ch;color:var(--mute);margin-bottom:clamp(40px,6vw,72px)}
 .intro h2{font:400 clamp(26px,3vw,36px)/1.2 "Newsreader",Georgia,serif;color:var(--ink);margin-bottom:14px}
@@ -37,6 +38,7 @@ main{padding:0 6vw}
 .masonry{display:grid;column-gap:var(--gallery-column-gap)}
 .masonry-column{display:flex;flex-direction:column;gap:var(--gallery-row-gap);min-width:0}
 .masonry-column figure{width:100%}
+.practice-final-gallery{margin-top:var(--gallery-row-gap)}
 .m{display:block;position:relative;width:100%;aspect-ratio:3/2;overflow:hidden;border:0;background:var(--a);cursor:zoom-in}
 .m img,.m .ph{position:absolute;inset:0;width:100%;height:100%;display:block}
 .m img{object-fit:cover}

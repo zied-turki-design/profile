@@ -78,7 +78,7 @@ export const VIDEOS = [
     text: 'A cinematic film of a timber-lined interior',
     format: 'Vertical 9:16',
     embed: '',
-    src: 'videos/24.mov',
+    src: 'videos/24.mp4',
     poster: '',
     orientation: 'portrait',
     width: 1080,

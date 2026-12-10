@@ -8,7 +8,6 @@ export const SITE = {
 }
 
 export const ABOUT = {
-  photo: 'images/about/zied.jpg',
   title: 'About',
   text: [
     "I'm an interior designer completing a Master's in professional interior design at the Institut Supérieur des Beaux-Arts de Nabeul, in Tunisia.",

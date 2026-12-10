@@ -109,7 +109,7 @@ function App() {
 
     <aside id="info" className={infoOpen ? 'open' : ''} aria-hidden={!infoOpen} role="dialog" aria-modal="true" aria-label="About">
       <div className="top"><span className="logo">{SITE.name}</span><button type="button" onClick={() => setInfoOpen(false)}>Close</button></div>
-      <div className="about"><div className="photo"><ImageOrPlaceholder item={{ src: ABOUT.photo, title: `Photo of ${SITE.name}` }} /></div>
+      <div className="about">
         <div><h2>{ABOUT.title}</h2>{ABOUT.text.map((text) => <p key={text}>{text}</p>)}<p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
       </div>
     </aside>

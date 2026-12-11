@@ -52,7 +52,7 @@ export const UNIVERSITY_PROJECTS = [
     text: 'The brief: choose an inspiration and design a concept store that sells products drawn from it.',
     facts: [['Year', '2025'], ['Course', "Master's, Interior Design"], ['Software', 'AutoCAD, 3ds Max, Corona, Photoshop']],
     plans: [
-      { src: 'images/university/floorplan lvl0.png', thumbnail: 'images/university/floorplan lvl0-thumb.png', width: 3000, height: 2143, ratio: '6035 / 4311', title: 'Floor plan, level 0' },
+      { src: 'images/university/floorplan lvl0.png', thumbnail: 'images/university/floorplan lvl0-thumb.jpg', width: 3000, height: 2143, ratio: '6035 / 4311', title: 'Floor plan, level 0' },
       { src: 'images/university/design.jpg', width: 1682, height: 1188, ratio: '1682 / 1188', title: 'Concept sketches' },
     ],
     renders: [

@@ -11,11 +11,18 @@ export const SITE = {
 
 export const ABOUT = {
   title: 'About',
+  photo: 'images/about/zied-turki.jpg',
   text: [
     "I'm an interior designer and 3D visualizer, and a Master's student at ISBA Nabeul in Tunisia.",
     'Alongside my studies I run QuadLine Design, a freelance 3D visualization studio, where I produce renders for architecture and design projects.',
     "I'm looking for an internship in an interior design or architecture studio, where I can learn from a team and contribute my visualization skills.",
     'Available for a 14-week full-time internship, 1 February – 8 May 2027, on-site in Tunisia or remote.',
+  ],
+  facts: [
+    ['Education', "Professional Master's, Space Design & Interior Architecture, ISBA Nabeul (2025–2027)\nLicence in Interior Design, ISBA Nabeul (2022–2025)"],
+    ['Tools', '3ds Max · Corona Renderer · Photoshop · AutoCAD · DaVinci Resolve'],
+    ['Languages', 'Arabic · English'],
+    ['Based in', 'Hammamet, Tunisia'],
   ],
 }
 

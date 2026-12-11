@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ABOUT, PRACTICE, SITE, UNIVERSITY_PROJECTS, VIDEOS } from './content.js'
 
 function Placeholder({ children = 'Image' }) {
@@ -59,6 +59,14 @@ function App() {
   const [page, setPage] = useState(() => location.hash.slice(1) || 'practice')
   const [lightbox, setLightbox] = useState(null)
   const [infoOpen, setInfoOpen] = useState(false)
+  const infoButton = useRef(null)
+  const infoClose = useRef(null)
+  const infoWasOpen = useRef(false)
+  useEffect(() => {
+    if (infoOpen) infoClose.current?.focus({ preventScroll: true })
+    else if (infoWasOpen.current) infoButton.current?.focus({ preventScroll: true })
+    infoWasOpen.current = infoOpen
+  }, [infoOpen])
   useEffect(() => {
     const sync = () => { setPage(location.hash.slice(1) || 'practice'); window.scrollTo(0, 0) }
     addEventListener('hashchange', sync)
@@ -87,7 +95,7 @@ function App() {
       <a className="logo" href="#practice">{SITE.name}</a>
       <nav aria-label="Main navigation">
         {[['practice', 'Practice'], ['university', 'Projects'], ['videos', 'Videos']].map(([key, label]) => <a className={activeKey === key ? 'on' : ''} href={`#${key}`} key={key}>{label}</a>)}
-        <button type="button" onClick={() => setInfoOpen(true)}>Info</button>
+        <button type="button" ref={infoButton} aria-expanded={infoOpen} aria-controls="info" onClick={() => setInfoOpen(true)}>Info</button>
       </nav>
     </header>
     <main>
@@ -117,10 +125,15 @@ function App() {
     <footer>{SITE.name}, {SITE.role}<br />{SITE.place}<br /><ContactLinks /></footer>
 
     <aside id="info" className={infoOpen ? 'open' : ''} aria-hidden={!infoOpen} role="dialog" aria-modal="true" aria-label="About">
-      <div className="top"><span className="logo">{SITE.name}</span><button type="button" onClick={() => setInfoOpen(false)}>Close</button></div>
+      <div className="top"><span className="logo">{SITE.name}</span><button type="button" ref={infoClose} onClick={() => setInfoOpen(false)}>Close</button></div>
       <div className={`about${ABOUT.photo ? ' has-photo' : ''}`}>
-        {ABOUT.photo && <div className="photo"><ImageOrPlaceholder item={{ src: ABOUT.photo, title: `Photo of ${SITE.name}` }} /></div>}
-        <div className="about-copy"><h2>{ABOUT.title}</h2>{ABOUT.text.map((text) => <p key={text}>{text}</p>)}<p><ContactLinks /></p></div>
+        <div className="about-copy">
+          <h2>{ABOUT.title}</h2>
+          {ABOUT.text.map((text) => <p key={text}>{text}</p>)}
+          {ABOUT.facts?.length > 0 && <dl className="about-facts">{ABOUT.facts.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+          <p className="about-contact"><ContactLinks /></p>
+        </div>
+        {ABOUT.photo && <figure className="photo"><ImageOrPlaceholder item={{ src: ABOUT.photo, title: `Photo of ${SITE.name}`, width: 819, height: 1024 }} /></figure>}
       </div>
     </aside>
 

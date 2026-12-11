@@ -16,14 +16,19 @@ nav button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px
 #info .top{display:flex;justify-content:space-between;align-items:baseline;padding:56px 6vw 0}
 #info .top button{background:none;border:0;color:inherit;font:inherit;font-size:15px;cursor:pointer;padding:0 0 3px;border-bottom:1px solid currentColor}
 #info a:focus-visible,#info button:focus-visible{outline-color:var(--panel-ink)}
-.about{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;padding:clamp(48px,8vw,104px) 6vw 80px}
-.about.has-photo{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.about .photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--a)}
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;max-width:1100px;padding:clamp(48px,8vw,104px) 6vw 80px}
+.about.has-photo{grid-template-columns:minmax(0,1fr) clamp(160px,16vw,220px)}
+.about .photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--a);margin-top:8px}
 .about .photo img,.about .photo .ph{position:absolute;inset:0;width:100%;height:100%;display:block}
 .about .photo img{object-fit:cover}
 .about h2{font:400 clamp(26px,3vw,36px)/1.2 "Newsreader",Georgia,serif;margin-bottom:20px}
-.about p{max-width:52ch;margin-bottom:1.1em}
+.about p{max-width:58ch;margin-bottom:1.1em;font-size:17px}
 .about a{border-bottom:1px solid currentColor}
+.about-facts{max-width:58ch;margin:36px 0 32px;border-top:1px solid rgba(241,235,224,.18)}
+.about-facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid rgba(241,235,224,.18);font-size:15px}
+.about-facts dd{white-space:pre-line}
+.about-facts dt{font:400 11px/2.1 "Archivo",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(241,235,224,.6)}
+.about-contact{font-size:16px}
 main{padding:0 6vw}
 .v{padding-top:clamp(56px,9vw,112px);animation:in .5s ease}
 .university-heading{font:400 clamp(26px,3vw,36px)/1.2 "Newsreader",Georgia,serif;margin-bottom:clamp(48px,7vw,88px)}
@@ -93,6 +98,6 @@ footer a{border-bottom:1px solid var(--mute)}
 #cap{text-align:center;color:var(--mute);font-size:14px;padding:16px 6vw 28px}
 #cap .credit{display:block;margin-top:6px;font-size:13px}
 #cap .credit a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.vid,.about,.about.has-photo{grid-template-columns:1fr}.vid-portrait{grid-template-areas:"video" "info"}.vid-portrait .video-frame{width:min(100%,576px);justify-self:center}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.vid,.about,.about.has-photo{grid-template-columns:1fr}.vid-portrait{grid-template-areas:"video" "info"}.vid-portrait .video-frame{width:min(100%,576px);justify-self:center}.about.has-photo{gap:28px}.about .photo{order:-1;width:120px;margin-top:0}}
 @media(max-width:560px){.grid,.g2{grid-template-columns:1fr}.video-section-value{font-size:13px}header,#info .top{padding-top:32px}nav{gap:18px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.v{animation:none}#info,#info.open{transition:none}}

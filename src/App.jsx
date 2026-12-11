@@ -13,6 +13,15 @@ function ImageOrPlaceholder({ item, eager = false, thumbnail = false }) {
   return <img src={`${import.meta.env.BASE_URL}${encodedSource}`} alt={item.title || ''} width={item.width} height={item.height} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />
 }
 
+function ContactLinks() {
+  return <span className="contact-links">
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    {SITE.phone && <> · <a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}>{SITE.phone}</a></>}
+    {SITE.linkedin && <> · <a href={SITE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></>}
+    {SITE.cv && <> · <a href={`${import.meta.env.BASE_URL}${SITE.cv.split('/').map(encodeURIComponent).join('/')}`} download>Download CV</a></>}
+  </span>
+}
+
 function Gallery({ items, onOpen, plans = false, showCaptions = true, masonry = false }) {
   const getColumnCount = () => window.innerWidth <= 560 ? 1 : window.innerWidth <= 900 ? 2 : 3
   const [columnCount, setColumnCount] = useState(getColumnCount)
@@ -105,19 +114,22 @@ function App() {
         </div>}
       </article>)}</section>}
     </main>
-    <footer>{SITE.name}, {SITE.role}<br />{SITE.place}<br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></footer>
+    <footer>{SITE.name}, {SITE.role}<br />{SITE.place}<br /><ContactLinks /></footer>
 
     <aside id="info" className={infoOpen ? 'open' : ''} aria-hidden={!infoOpen} role="dialog" aria-modal="true" aria-label="About">
       <div className="top"><span className="logo">{SITE.name}</span><button type="button" onClick={() => setInfoOpen(false)}>Close</button></div>
-      <div className="about">
-        <div><h2>{ABOUT.title}</h2>{ABOUT.text.map((text) => <p key={text}>{text}</p>)}<p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div>
+      <div className={`about${ABOUT.photo ? ' has-photo' : ''}`}>
+        {ABOUT.photo && <div className="photo"><ImageOrPlaceholder item={{ src: ABOUT.photo, title: `Photo of ${SITE.name}` }} /></div>}
+        <div className="about-copy"><h2>{ABOUT.title}</h2>{ABOUT.text.map((text) => <p key={text}>{text}</p>)}<p><ContactLinks /></p></div>
       </div>
     </aside>
 
     {lightbox && <div id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
       <div className="bar"><span><button type="button" onClick={() => move(-1)}>Previous</button><button type="button" onClick={() => move(1)}>Next</button></span><button type="button" onClick={() => setLightbox(null)}>Close</button></div>
       <div id="st"><ImageOrPlaceholder item={lightbox.items[lightbox.index]} eager /></div>
-      <p id="cap">{lightbox.items[lightbox.index].title}{lightbox.items[lightbox.index].meta ? `, ${lightbox.items[lightbox.index].meta}` : ''}</p>
+      <p id="cap"><span>{lightbox.items[lightbox.index].title}{lightbox.items[lightbox.index].meta ? `, ${lightbox.items[lightbox.index].meta}` : ''}</span>
+        {lightbox.items[lightbox.index].credit && <span className="credit">Recreation of <a href={lightbox.items[lightbox.index].credit.url} target="_blank" rel="noreferrer">{lightbox.items[lightbox.index].credit.project}</a> by {lightbox.items[lightbox.index].credit.designer}. Modelled and rendered by me.</span>}
+      </p>
     </div>}
   </>
 }

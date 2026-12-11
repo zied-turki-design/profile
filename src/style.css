@@ -17,6 +17,10 @@ nav button{font:inherit;color:inherit;background:none;border:0;border-bottom:1px
 #info .top button{background:none;border:0;color:inherit;font:inherit;font-size:15px;cursor:pointer;padding:0 0 3px;border-bottom:1px solid currentColor}
 #info a:focus-visible,#info button:focus-visible{outline-color:var(--panel-ink)}
 .about{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;padding:clamp(48px,8vw,104px) 6vw 80px}
+.about.has-photo{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.about .photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--a)}
+.about .photo img,.about .photo .ph{position:absolute;inset:0;width:100%;height:100%;display:block}
+.about .photo img{object-fit:cover}
 .about h2{font:400 clamp(26px,3vw,36px)/1.2 "Newsreader",Georgia,serif;margin-bottom:20px}
 .about p{max-width:52ch;margin-bottom:1.1em}
 .about a{border-bottom:1px solid currentColor}
@@ -87,6 +91,8 @@ footer a{border-bottom:1px solid var(--mute)}
 #st img{max-width:100%;max-height:100%;object-fit:contain}
 #st .ph{width:min(90vw,1100px);aspect-ratio:3/2}
 #cap{text-align:center;color:var(--mute);font-size:14px;padding:16px 6vw 28px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.vid,.about{grid-template-columns:1fr}.vid-portrait{grid-template-areas:"video" "info"}.vid-portrait .video-frame{width:min(100%,576px);justify-self:center}}
+#cap .credit{display:block;margin-top:6px;font-size:13px}
+#cap .credit a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.vid,.about,.about.has-photo{grid-template-columns:1fr}.vid-portrait{grid-template-areas:"video" "info"}.vid-portrait .video-frame{width:min(100%,576px);justify-self:center}}
 @media(max-width:560px){.grid,.g2{grid-template-columns:1fr}.video-section-value{font-size:13px}header,#info .top{padding-top:32px}nav{gap:18px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.v{animation:none}#info,#info.open{transition:none}}

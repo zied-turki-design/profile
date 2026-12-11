@@ -6,6 +6,7 @@ export const SITE = {
   place: 'Tunisia',
   email: 'ziedturki05@gmail.com',
   phone: '+216 24 544 812',
+  linkedin: 'https://www.linkedin.com/in/zied-turki-design/',
 }
 
 export const ABOUT = {

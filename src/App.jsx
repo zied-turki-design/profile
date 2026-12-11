@@ -13,6 +13,30 @@ function ImageOrPlaceholder({ item, eager = false, thumbnail = false }) {
   return <img src={`${import.meta.env.BASE_URL}${encodedSource}`} alt={item.title || ''} width={item.width} height={item.height} loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailed(true)} />
 }
 
+function SoundIcon({ muted }) {
+  return <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none" />
+    {muted ? <path d="M16 9.5l5 5m0-5l-5 5" /> : <><path d="M15.5 9a4 4 0 0 1 0 6" /><path d="M18 6.5a7.5 7.5 0 0 1 0 11" /></>}
+  </svg>
+}
+
+function VideoPlayer({ video }) {
+  const ref = useRef(null)
+  const [muted, setMuted] = useState(Boolean(video.muted))
+  const toggleSound = () => {
+    const element = ref.current
+    if (!element) return
+    element.muted = !element.muted
+    if (!element.muted && element.paused) element.play().catch(() => {})
+  }
+  return <div className="video-player">
+    <video ref={ref} src={`${import.meta.env.BASE_URL}${video.src}`} poster={video.poster ? `${import.meta.env.BASE_URL}${video.poster}` : undefined} width={video.width} height={video.height} controls preload="metadata" autoPlay={video.autoplay} muted={video.muted} loop={video.loop} playsInline onVolumeChange={(event) => setMuted(event.currentTarget.muted)} />
+    <button type="button" className={`sound-toggle${muted ? ' is-muted' : ''}`} onClick={toggleSound} aria-pressed={!muted} aria-label={muted ? 'Turn sound on' : 'Turn sound off'}>
+      <SoundIcon muted={muted} /><span>{muted ? 'Sound on' : 'Sound off'}</span>
+    </button>
+  </div>
+}
+
 function ContactLinks() {
   return <span className="contact-links">
     <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
@@ -109,7 +133,7 @@ function App() {
         </article>)}
       </section>}
       {activeKey === 'videos' && <section className="v">{VIDEOS.map((video) => <article className={`vid${video.orientation === 'portrait' ? ' vid-portrait' : ''}${video.secondary ? ' vid-secondary' : ''}`} key={video.title}>
-        <div className="video-frame">{video.embed ? <iframe src={video.embed} title={video.title} loading="lazy" allowFullScreen /> : video.src ? <video src={`${import.meta.env.BASE_URL}${video.src}`} poster={video.poster ? `${import.meta.env.BASE_URL}${video.poster}` : undefined} width={video.width} height={video.height} controls preload="metadata" autoPlay={video.autoplay} muted={video.muted} loop={video.loop} playsInline /> : <div className="m"><Placeholder>Video</Placeholder></div>}</div>
+        <div className="video-frame">{video.embed ? <iframe src={video.embed} title={video.title} loading="lazy" allowFullScreen /> : video.src ? <VideoPlayer video={video} /> : <div className="m"><Placeholder>Video</Placeholder></div>}</div>
         {(video.title || video.text || video.photo || video.tools.length || video.steps.length) && <div className="info">
           <div className="video-copy">
             {video.title && <h3>{video.title}</h3>}

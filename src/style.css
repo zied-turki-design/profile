@@ -72,6 +72,13 @@ figcaption b{display:block;font-weight:400;color:var(--ink)}
 .vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
 .vid video{display:block;width:100%;height:auto;object-fit:contain;background:#000}
 .vid-portrait video{aspect-ratio:9/16}
+.video-player{position:relative}
+.sound-toggle{position:absolute;top:16px;right:16px;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:9px 15px 9px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(29,27,24,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:500 13px/1 "Archivo",system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .2s,border-color .2s}
+.sound-toggle:hover{background:rgba(29,27,24,.78);border-color:rgba(255,255,255,.6)}
+.sound-toggle:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sound-toggle.is-muted{animation:sound-hint 2.4s ease-in-out 1s 3}
+@keyframes sound-hint{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.18)}}
+@media(prefers-reduced-motion:reduce){.sound-toggle.is-muted{animation:none}}
 .info{font-size:15px;color:var(--mute)}
 .info h3{font:400 24px/1.25 "Newsreader",Georgia,serif;color:var(--ink);margin-bottom:10px}
 .info .lbl{margin:26px 0 8px}

@@ -1,5 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
-import { ABOUT, PRACTICE, SITE, UNIVERSITY_PROJECTS, VIDEOS } from './content.js'
+import { ABOUT, HERO, PRACTICE, SITE, UNIVERSITY_PROJECTS, VIDEOS } from './content.js'
+
+const cvHref = SITE.cv ? `${import.meta.env.BASE_URL}${SITE.cv.split('/').map(encodeURIComponent).join('/')}` : ''
+const originals = PRACTICE.items.filter((item) => !item.credit)
+const recreations = PRACTICE.items.filter((item) => item.credit)
 
 function Placeholder({ children = 'Image' }) {
   return <div className="ph">{children}</div>
@@ -42,7 +46,7 @@ function ContactLinks() {
     <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
     {SITE.phone && <> · <a href={`tel:${SITE.phone.replace(/[^\d+]/g, '')}`}>{SITE.phone}</a></>}
     {SITE.linkedin && <> · <a href={SITE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></>}
-    {SITE.cv && <> · <a href={`${import.meta.env.BASE_URL}${SITE.cv.split('/').map(encodeURIComponent).join('/')}`} download>Download CV</a></>}
+    {cvHref && <> · <a href={cvHref} target="_blank" rel="noreferrer">CV (PDF)</a></>}
   </span>
 }
 
@@ -61,7 +65,7 @@ function Gallery({ items, onOpen, plans = false, showCaptions = true, masonry = 
     <button className="m" type="button" style={masonry ? { '--image-ratio': item.ratio || '3 / 2' } : { aspectRatio: item.ratio || (plans ? '4 / 3' : '3 / 2') }} aria-label={`Open ${item.title}`} onClick={() => onOpen(items, index)}>
       <ImageOrPlaceholder item={item} thumbnail />
     </button>
-    {showCaptions && <figcaption><b>{item.title}</b>{item.meta}</figcaption>}
+    {showCaptions && <figcaption><b>{item.title}</b>{item.credit ? `Recreation of ${item.credit.project} by ${item.credit.designer}` : item.meta}</figcaption>}
   </figure>
 
   if (masonry) {
@@ -119,11 +123,19 @@ function App() {
       <a className="logo" href="#practice">{SITE.name}</a>
       <nav aria-label="Main navigation">
         {[['practice', 'Practice'], ['university', 'Projects'], ['videos', 'Videos']].map(([key, label]) => <a className={activeKey === key ? 'on' : ''} href={`#${key}`} key={key}>{label}</a>)}
+        {cvHref && <a href={cvHref} target="_blank" rel="noreferrer">CV (PDF)</a>}
         <button type="button" ref={infoButton} aria-expanded={infoOpen} aria-controls="info" onClick={() => setInfoOpen(true)}>Info</button>
       </nav>
     </header>
     <main>
-      {activeKey === 'practice' && <section className="v"><p className="intro">{PRACTICE.intro}</p><Gallery items={PRACTICE.items} onOpen={openGallery} showCaptions={false} masonry /><div className="practice-final-gallery"><Gallery items={PRACTICE.finalItems} onOpen={openGallery} showCaptions={false} /></div></section>}
+      {activeKey === 'practice' && <section className="v">
+        <p className="hero">{HERO}</p>
+        <p className="intro">{PRACTICE.intro}</p>
+        <p className="lbl first">Original designs</p>
+        <Gallery items={originals} onOpen={openGallery} masonry />
+        <p className="lbl">Recreations, credited to their designers</p>
+        <Gallery items={recreations} onOpen={openGallery} masonry />
+      </section>}
       {activeKey === 'university' && <section className="v university-page">
         <h1 className="university-heading">Academic project</h1>
         {UNIVERSITY_PROJECTS.map((project) => <article className="university-project" key={project.title}>

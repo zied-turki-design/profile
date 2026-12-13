@@ -7,7 +7,12 @@ export const SITE = {
   email: 'ziedturki05@gmail.com',
   phone: '+216 24 544 812',
   linkedin: 'https://www.linkedin.com/in/zied-turki-design/',
+  // Put the PDF in public/cv/ and set its path here, e.g. 'cv/Zied-Turki-CV.pdf'.
+  // The "CV (PDF)" links in the menu, Info panel and footer appear only when this is set.
+  cv: '',
 }
+
+export const HERO = "I'm Zied Turki, an interior designer and 3D visualizer studying for a Master's at ISBA Nabeul, looking for a 14-week internship from 1 February to 8 May 2027, on-site in Tunisia or remote (Tunisia time, UTC+1)."
 
 export const ABOUT = {
   title: 'About',
@@ -23,26 +28,22 @@ export const ABOUT = {
     ['Tools', '3ds Max · Corona Renderer · Photoshop · AutoCAD · DaVinci Resolve'],
     ['Languages', 'Arabic · English'],
     ['Based in', 'Hammamet, Tunisia'],
+    ['Time zone', 'Tunisia time (CET, UTC+1), for on-site or remote work'],
   ],
 }
 
 export const PRACTICE = {
-  intro: 'Personal projects where I test ideas and refine every detail, from model to final frame. Some are original designs; others are recreations of built projects I admire, modelled and rendered by me and credited to their designers.',
+  intro: 'Personal projects where I test ideas and refine every detail, from model to final frame. My original designs come first, followed by recreations of built projects I admire, modelled and rendered by me and credited to their designers.',
   items: [
+    { src: 'images/practice/I4 — 4%5.jpg', thumbnail: 'images/practice/I4-thumb.jpg', ratio: '4 / 5', width: 2160, height: 2700, title: 'Cane dining room', meta: 'Original design, interior visualization' },
+    { src: 'images/practice/I5 — 2%3.jpeg', thumbnail: 'images/practice/I5-thumb.jpg', ratio: '2 / 3', width: 2048, height: 3072, title: 'Cane dining room, detail', meta: 'Original design, interior visualization' },
+    { src: 'images/practice/I9 — 16%9.jpg', thumbnail: 'images/practice/I9-thumb.jpg', ratio: '16 / 9', width: 3000, height: 1688, title: 'Marble kitchen', meta: 'Original design, interior visualization' },
+    { src: 'images/practice/I8 — 1%1.jpg', thumbnail: 'images/practice/I8-thumb.jpg', ratio: '1 / 1', width: 2800, height: 2800, title: 'House at dusk', meta: 'Original design, exterior visualization' },
     { src: 'images/practice/I1 — 4%5.jpg', thumbnail: 'images/practice/I1-thumb.jpg', ratio: '4 / 5', width: 3800, height: 4750, title: 'Dining room', meta: 'Interior visualization', credit: { project: 'East Melbourne Residence', designer: 'Hecker Guthrie', url: 'https://thelocalproject.com.au/videos/east-melbourne-residence-by-hecker-guthrie-video-feature-the-local-project/' } },
     { src: 'images/practice/I2 — 3%2.jpg', thumbnail: 'images/practice/I2-thumb.jpg', ratio: '3 / 2', width: 2700, height: 1800, title: 'Timber living and kitchen', meta: 'Interior visualization', credit: { project: 'Red Crest House', designer: 'Dion Keech Architects', url: 'https://dionkeech.com.au/' } },
     { src: 'images/practice/I3 — 9%16.png', ratio: '9 / 16', width: 752, height: 1344, title: 'Kitchen detail', meta: 'Interior visualization', credit: { project: 'Red Crest House', designer: 'Dion Keech Architects', url: 'https://dionkeech.com.au/' } },
-    { src: 'images/practice/I4 — 4%5.jpg', thumbnail: 'images/practice/I4-thumb.jpg', ratio: '4 / 5', width: 2160, height: 2700, title: 'Cane dining room', meta: 'Original design, interior visualization' },
-    { src: 'images/practice/I5 — 2%3.jpeg', thumbnail: 'images/practice/I5-thumb.jpg', ratio: '2 / 3', width: 2048, height: 3072, title: 'Cane dining room, detail', meta: 'Original design, interior visualization' },
     { src: 'images/practice/I6 — 4%3.jpeg', thumbnail: 'images/practice/I6-thumb.jpg', ratio: '4 / 3', width: 3000, height: 2250, title: 'Oak kitchen and dining', meta: 'Interior visualization', credit: { project: 'Five Dock House', designer: 'Stanton Architects', url: 'https://www.archdaily.com/1042195/five-dock-house-stanton-architects' } },
     { src: 'images/practice/I7 — 4%3.png', ratio: '4 / 3', width: 1376, height: 1032, title: 'Oak kitchen, detail', meta: 'Interior visualization', credit: { project: 'Five Dock House', designer: 'Stanton Architects', url: 'https://www.archdaily.com/1042195/five-dock-house-stanton-architects' } },
-    { src: 'images/practice/I8 — 1%1.jpg', thumbnail: 'images/practice/I8-thumb.jpg', ratio: '1 / 1', width: 2800, height: 2800, title: 'House at dusk', meta: 'Original design, exterior visualization' },
-    { src: 'images/practice/I9 — 16%9.jpg', thumbnail: 'images/practice/I9-thumb.jpg', ratio: '16 / 9', width: 3000, height: 1688, title: 'Marble kitchen', meta: 'Original design, interior visualization' },
-  ],
-  finalItems: [
-    { src: 'images/university/R 1.jpg', thumbnail: 'images/university/R 1-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'R1' },
-    { src: 'images/university/R 2.jpg', thumbnail: 'images/university/R 2-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'R2' },
-    { src: 'images/university/R 3.jpg', thumbnail: 'images/university/R 3-thumb.jpg', width: 2000, height: 2000, ratio: '1 / 1', title: 'R3' },
   ],
 }
 

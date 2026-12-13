@@ -31,7 +31,7 @@ export const ABOUT = {
 }
 
 export const PRACTICE = {
-  intro: 'Personal projects where I test ideas and refine every detail, from model to final frame. Some are original designs; others are recreations of built projects I admire, modelled and rendered by me and credited to their designers.',
+  intro: "I'm Zied Turki, an interior designer and 3D visualizer studying for a Master's at ISBA Nabeul. Here are personal projects where I test ideas and refine every detail. Some are original designs; others are recreations of built projects I admire, modelled and rendered by me and credited to their designers.",
   items: [
     { src: 'images/practice/I1 — 4%5.jpg', thumbnail: 'images/practice/I1-thumb.jpg', ratio: '4 / 5', width: 3800, height: 4750, title: 'Dining room', meta: 'Interior visualization', credit: { project: 'East Melbourne Residence', designer: 'Hecker Guthrie', url: 'https://thelocalproject.com.au/videos/east-melbourne-residence-by-hecker-guthrie-video-feature-the-local-project/' } },
     { src: 'images/practice/I2 — 3%2.jpg', thumbnail: 'images/practice/I2-thumb.jpg', ratio: '3 / 2', width: 2700, height: 1800, title: 'Timber living and kitchen', meta: 'Interior visualization', credit: { project: 'Red Crest House', designer: 'Dion Keech Architects', url: 'https://dionkeech.com.au/' } },
